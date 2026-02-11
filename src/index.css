@@ -1,0 +1,1214 @@
+/* ========================================
+   莫兰迪色系配色方案
+   ========================================
+   - 暖白背景: #FFF9F5, #FFFAFA
+   - 莫兰迪粉: #E8B4BC, #F5D0CC, #FFC4D6
+   - 奶油黄: #F9E4B7, #FFE4A7, #FFD89B
+   - 浅蓝: #C5E0F0, #B8D4E3, #A7C7D7
+   - 薄荷绿: #C8F0E5, #B8E6CF, #A8D5BA
+   - 文字颜色: #4A4A5E, #5A5A6E
+   - 强调色: #FF9AA2, #FFB7B2
+   ======================================== */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Segoe UI', 'Microsoft YaHei', sans-serif;
+  background: linear-gradient(135deg, #FFF9F5 0%, #FFFAFA 50%, #F9FAFB 100%);
+  min-height: 100vh;
+  padding: 10px;
+  color: #4A4A5E;
+}
+
+#root {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.app {
+  min-height: calc(100vh - 20px);
+}
+
+/* 大厅屏幕 */
+.lobby-screen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: calc(100vh - 20px);
+  text-align: center;
+  padding: 2rem;
+}
+
+.lobby-screen h1 {
+  font-size: 3.5rem;
+  margin-bottom: 0.8rem;
+  background: linear-gradient(135deg, #FF9AA2 0%, #FFB7B2 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+
+.lobby-screen > p {
+  font-size: 1.3rem;
+  margin-bottom: 2rem;
+  color: #7A7A8E;
+  font-weight: 500;
+}
+
+.start-btn {
+  background: linear-gradient(135deg, #FF9AA2 0%, #FFB7B2 100%);
+  color: white;
+  border: none;
+  padding: 1rem 3rem;
+  font-size: 1.2rem;
+  font-weight: 600;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 8px 24px rgba(255, 154, 162, 0.3);
+  letter-spacing: 0.02em;
+}
+
+.start-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 32px rgba(255, 154, 162, 0.4);
+}
+
+.start-btn:active {
+  transform: translateY(-1px);
+}
+
+.rules {
+  margin-top: 2.5rem;
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(20px);
+  padding: 2rem;
+  border-radius: 24px;
+  max-width: 420px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+}
+
+.rules h3 {
+  margin-bottom: 1rem;
+  font-size: 1.2rem;
+  color: #5A5A6E;
+  font-weight: 600;
+}
+
+.rules ul {
+  list-style: none;
+  text-align: left;
+}
+
+.rules li {
+  padding: 0.5rem 0;
+  font-size: 1rem;
+  color: #6A6A7E;
+  line-height: 1.6;
+}
+
+.rules li::before {
+  content: "✨ ";
+  margin-right: 0.5rem;
+}
+
+.api-hint {
+  margin-top: 1.5rem;
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(20px);
+  padding: 0.8rem 1.5rem;
+  border-radius: 16px;
+  max-width: 480px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+}
+
+.api-hint p {
+  font-size: 0.9rem;
+  color: #7A7A8E;
+}
+
+/* 作者信息 */
+.author-info {
+  margin-top: 1.2rem;
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(20px);
+  padding: 0.6rem 1.2rem;
+  border-radius: 12px;
+  max-width: 280px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+}
+
+.author-info p {
+  font-size: 0.95rem;
+  color: #8A8A9E;
+  font-weight: 500;
+}
+
+/* 游戏屏幕 */
+.game-screen {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(20px);
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100vh - 20px);
+}
+
+.game-header {
+  background: linear-gradient(135deg, #F5D0CC 0%, #F9E4B7 100%);
+  color: #4A4A5E;
+  padding: 1.2rem 2rem;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.header-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.8rem;
+  width: 100%;
+  max-width: 800px;
+}
+
+.round-info {
+  display: flex;
+  gap: 1.2rem;
+  font-size: 1.1rem;
+  align-items: center;
+  font-weight: 500;
+  justify-content: center;
+}
+
+.word-info {
+  font-size: 1.1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.word-display-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.phase-badge {
+  background: rgba(255, 255, 255, 0.7);
+  padding: 0.4rem 1rem;
+  border-radius: 20px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  backdrop-filter: blur(10px);
+}
+
+.timer {
+  font-weight: 700;
+  font-size: 1.5rem;
+  color: #FF9AA2;
+}
+
+.phase-text {
+  font-size: 0.9rem;
+  color: #7A7A8E;
+  font-style: italic;
+  margin-bottom: 0.3rem;
+}
+
+.current-word {
+  font-weight: 700;
+  background: rgba(255, 255, 255, 0.7);
+  padding: 0.5rem 1.5rem;
+  border-radius: 12px;
+  backdrop-filter: blur(10px);
+  color: #FF9AA2;
+  font-size: 1.4rem;
+}
+
+.masked-word {
+  letter-spacing: 0.4rem;
+  font-family: 'Courier New', monospace;
+  font-size: 1.6rem;
+  background: rgba(255, 255, 255, 0.7);
+  padding: 0.5rem 1.8rem;
+  border-radius: 12px;
+  backdrop-filter: blur(10px);
+  color: #FF9AA2;
+  font-weight: 600;
+}
+
+.word-hint {
+  font-size: 1rem;
+  margin-top: 0.4rem;
+  background: rgba(255, 255, 255, 0.9);
+  padding: 0.35rem 1rem;
+  border-radius: 10px;
+  color: #7A7A8E;
+}
+
+.anime-category {
+  font-size: 1rem;
+  margin-top: 0.3rem;
+  background: linear-gradient(135deg, #C8F0E5 0%, #B8E6CF 100%);
+  padding: 0.4rem 1rem;
+  border-radius: 10px;
+  color: #4A4A5E;
+  font-weight: 600;
+  box-shadow: 0 3px 10px rgba(168, 213, 186, 0.35);
+}
+
+.hint-btn {
+  background: linear-gradient(135deg, #C8F0E5 0%, #B8E6CF 100%);
+  border: none;
+  color: #4A4A5E;
+  padding: 0.4rem 1rem;
+  border-radius: 20px;
+  font-size: 0.9rem;
+  margin-left: 0.6rem;
+  margin-right: 0.6rem;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  font-weight: 600;
+  box-shadow: 0 2px 8px rgba(168, 213, 186, 0.3);
+}
+
+.hint-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(168, 213, 186, 0.4);
+}
+
+.guessing-phase-text {
+  font-size: 1.3rem;
+  color: #FF9AA2;
+  font-weight: 700;
+  animation: shake 0.5s ease-in-out infinite;
+}
+
+.game-main {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+  gap: 1rem;
+  padding: 1rem;
+  background: #FFFAFA;
+}
+
+/* 玩家面板 */
+.players-panel {
+  width: 200px;
+  background: rgba(255, 255, 255, 0.6);
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  border-radius: 20px;
+  padding: 1rem;
+  overflow-y: auto;
+  backdrop-filter: blur(10px);
+}
+
+.players-panel h3 {
+  margin-bottom: 1rem;
+  font-size: 1rem;
+  color: #5A5A6E;
+  font-weight: 600;
+}
+
+.player-card {
+  background: rgba(255, 255, 255, 0.8);
+  border: 2px solid transparent;
+  border-radius: 16px;
+  padding: 0.8rem;
+  margin-bottom: 0.7rem;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.player-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.player-card.drawer {
+  border-color: #FF9AA2;
+  background: linear-gradient(135deg, #FFF9F5 0%, #FFF0F0 100%);
+}
+
+.player-card.guessing {
+  border-color: #F9E4B7;
+  background: linear-gradient(135deg, #FFFAF0 0%, #FFF5E0 100%);
+  animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(249, 228, 183, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 0 8px rgba(249, 228, 183, 0);
+  }
+}
+
+.player-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.player-name {
+  font-weight: 600;
+  color: #4A4A5E;
+  font-size: 0.95rem;
+}
+
+.player-score {
+  font-weight: 700;
+  color: #FF9AA2;
+  font-size: 1.1rem;
+  background: rgba(255, 154, 162, 0.1);
+  padding: 0.2rem 0.6rem;
+  border-radius: 8px;
+}
+
+.drawer-indicator {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  font-size: 0.8rem;
+}
+
+/* 画布区域 */
+.canvas-area {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background: rgba(255, 255, 255, 0.6);
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  border-radius: 20px;
+  overflow: hidden;
+  padding: 1rem;
+  backdrop-filter: blur(10px);
+}
+
+.canvas-container {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  border: 3px solid rgba(0, 0, 0, 0.08);
+  border-radius: 16px;
+  overflow: hidden;
+  background: white;
+  box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.03);
+}
+
+.drawing-canvas {
+  flex: 1;
+  cursor: crosshair;
+  display: block;
+  touch-action: none;
+}
+
+.canvas-tools {
+  padding: 1rem;
+  background: rgba(255, 255, 255, 0.9);
+  border-top: 2px solid rgba(0, 0, 0, 0.05);
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.color-palette {
+  display: flex;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.color-btn {
+  width: 32px;
+  height: 32px;
+  border: 2px solid transparent;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+.color-btn:hover:not(:disabled) {
+  transform: scale(1.15);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+.color-btn.active {
+  border-color: #4A4A5E;
+  box-shadow: 0 0 0 4px rgba(74, 74, 94, 0.1);
+  transform: scale(1.1);
+}
+
+.color-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.brush-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  background: rgba(255, 255, 255, 0.6);
+  padding: 0.5rem 0.8rem;
+  border-radius: 12px;
+}
+
+.brush-size-slider {
+  width: 100px;
+  accent-color: #FF9AA2;
+}
+
+.brush-size-label {
+  font-size: 0.85rem;
+  color: #6A6A7E;
+  min-width: 40px;
+  font-weight: 500;
+}
+
+.tool-buttons {
+  display: flex;
+  gap: 0.6rem;
+}
+
+.tool-btn {
+  padding: 0.6rem 1.2rem;
+  background: rgba(255, 255, 255, 0.9);
+  border: 2px solid rgba(0, 0, 0, 0.08);
+  border-radius: 12px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  color: #4A4A5E;
+}
+
+.tool-btn:hover:not(:disabled) {
+  border-color: #FF9AA2;
+  background: #FFF5F5;
+  transform: translateY(-2px);
+}
+
+.tool-btn.active {
+  background: linear-gradient(135deg, #FF9AA2 0%, #FFB7B2 100%);
+  color: white;
+  border-color: transparent;
+  box-shadow: 0 4px 12px rgba(255, 154, 162, 0.3);
+}
+
+.tool-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.clear-btn:hover:not(:disabled) {
+  border-color: #FFB7B2;
+  background: #FFF0F0;
+}
+
+/* 画完了按钮 */
+.finish-drawing-btn-container {
+  display: flex;
+  justify-content: center;
+  padding: 1rem;
+  margin-top: 0.5rem;
+}
+
+.finish-drawing-btn {
+  background: linear-gradient(135deg, #FF9AA2 0%, #FFB7B2 100%);
+  color: white;
+  border: none;
+  padding: 0.9rem 2.8rem;
+  font-size: 1.1rem;
+  font-weight: 700;
+  border-radius: 25px;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 6px 20px rgba(255, 154, 162, 0.35);
+}
+
+.finish-drawing-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 28px rgba(255, 154, 162, 0.45);
+}
+
+.finish-drawing-btn:active {
+  transform: translateY(-1px);
+}
+
+/* 聊天面板 */
+.chat-panel {
+  width: 300px;
+  background: rgba(255, 255, 255, 0.6);
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  border-radius: 20px;
+  display: flex;
+  flex-direction: column;
+  backdrop-filter: blur(10px);
+}
+
+.chat-messages {
+  flex: 1;
+  padding: 1rem;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.empty-chat {
+  color: #9A9A9E;
+  text-align: center;
+  margin-top: 2rem;
+  font-size: 0.95rem;
+}
+
+.chat-message {
+  background: rgba(255, 255, 255, 0.9);
+  padding: 0.7rem 1rem;
+  border-radius: 14px;
+  border-left: 3px solid #C8F0E5;
+  animation: slideIn 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.chat-message.correct {
+  border-left-color: #C8F0E5;
+  background: linear-gradient(135deg, #E8FFF5 0%, #D7F5E8 100%);
+}
+
+.msg-player {
+  font-weight: 600;
+  color: #5A5A6E;
+  margin-right: 0.6rem;
+  font-size: 0.9rem;
+}
+
+.msg-text {
+  color: #4A4A5E;
+  font-size: 0.95rem;
+}
+
+.guess-input {
+  padding: 1rem;
+  background: rgba(255, 255, 255, 0.9);
+  border-top: 1px solid rgba(0, 0, 0, 0.05);
+  display: flex;
+  gap: 0.6rem;
+}
+
+.guess-input input {
+  flex: 1;
+  padding: 0.8rem 1.2rem;
+  border: 2px solid rgba(0, 0, 0, 0.08);
+  border-radius: 12px;
+  font-size: 1rem;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  background: white;
+  color: #4A4A5E;
+}
+
+.guess-input input:focus {
+  outline: none;
+  border-color: #FF9AA2;
+  box-shadow: 0 0 0 4px rgba(255, 154, 162, 0.1);
+}
+
+.guess-input button {
+  background: linear-gradient(135deg, #C8F0E5 0%, #B8E6CF 100%);
+  color: #4A4A5E;
+  border: none;
+  padding: 0.8rem 1.5rem;
+  border-radius: 12px;
+  font-size: 1rem;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 4px 12px rgba(184, 230, 207, 0.4);
+}
+
+.guess-input button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(184, 230, 207, 0.5);
+}
+
+.guess-input.disabled {
+  background: rgba(0, 0, 0, 0.03);
+  color: #9A9A9E;
+  text-align: center;
+  padding: 1rem;
+  font-size: 0.95rem;
+}
+
+/* 猜测阶段显示 */
+.guessing-phase-display {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #F5D0CC 0%, #F9E4B7 50%, #C8F0E5 100%);
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.guessing-phase-content {
+  text-align: center;
+  color: #4A4A5E;
+  padding: 2rem;
+}
+
+.guessing-phase-content h2 {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+  animation: bounce 0.5s ease-in-out;
+  font-weight: 700;
+}
+
+@keyframes bounce {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.08); }
+}
+
+.guessing-phase-content p {
+  font-size: 1.1rem;
+  opacity: 0.9;
+  margin-bottom: 2rem;
+  font-weight: 500;
+}
+
+.countdown {
+  font-size: 6rem;
+  font-weight: 800;
+  font-style: italic;
+  animation: countdownPulse 1s infinite;
+  color: #FF9AA2;
+  text-shadow: 2px 2px 0 rgba(255, 183, 178, 0.3);
+}
+
+@keyframes countdownPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+.current-word-hint {
+  font-size: 1.6rem;
+  letter-spacing: 0.3rem;
+  font-family: 'Courier New', monospace;
+  margin-top: 2rem;
+  font-weight: 700;
+  color: #4A4A5E;
+}
+
+.anime-category-hint {
+  font-size: 1.3rem;
+  margin-top: 1.5rem;
+  margin-bottom: 1.5rem;
+  background: linear-gradient(135deg, #FFF9E6 0%, #FFF0CC 100%);
+  padding: 0.5rem 1.5rem;
+  border-radius: 20px;
+  color: #4A4A5E;
+  font-weight: 700;
+  box-shadow: 0 4px 12px rgba(249, 228, 183, 0.4);
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-4px); }
+  75% { transform: translateX(4px); }
+}
+
+/* 游戏结束屏幕 */
+.ended-screen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: calc(100vh - 20px);
+  text-align: center;
+  padding: 2rem;
+  background: linear-gradient(135deg, #FFF9F5 0%, #FFFAFA 50%, #F9FAFB 100%);
+}
+
+.ended-screen h2 {
+  font-size: 3rem;
+  margin-bottom: 2rem;
+  background: linear-gradient(135deg, #FF9AA2 0%, #FFB7B2 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-weight: 700;
+}
+
+.winner-announcement {
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(20px);
+  padding: 2rem 3rem;
+  border-radius: 24px;
+  margin-bottom: 2rem;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+  border: 2px solid rgba(255, 154, 162, 0.2);
+}
+
+.winner-announcement h3 {
+  font-size: 1.6rem;
+  margin-bottom: 1rem;
+  color: #5A5A6E;
+  font-weight: 600;
+}
+
+.final-score {
+  font-size: 2.5rem;
+  font-weight: 800;
+  background: linear-gradient(135deg, #FF9AA2 0%, #FFB7B2 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.final-scores {
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(20px);
+  padding: 1.5rem 2rem;
+  border-radius: 24px;
+  margin-bottom: 2rem;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  max-width: 420px;
+}
+
+.final-scores h3 {
+  margin-bottom: 1rem;
+  color: #5A5A6E;
+  font-weight: 600;
+}
+
+.final-player {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.9rem 1.5rem;
+  margin: 0.5rem 0;
+  background: rgba(255, 255, 255, 0.6);
+  border-radius: 14px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.final-player:hover {
+  transform: translateX(4px);
+  background: rgba(255, 255, 255, 0.9);
+}
+
+.final-player:nth-child(2) {
+  background: linear-gradient(135deg, #FFF9E6 0%, #FFF0CC 100%);
+  border: 2px solid #F9E4B7;
+}
+
+.final-player:nth-child(3) {
+  background: linear-gradient(135deg, #F5F5F5 0%, #EBEBEB 100%);
+  border: 2px solid #D0D0D0;
+}
+
+.final-player:nth-child(4) {
+  background: linear-gradient(135deg, #FFF0E6 0%, #FFE0CC 100%);
+  border: 2px solid #F5D0CC;
+}
+
+.rank {
+  font-weight: 700;
+  margin-right: 1rem;
+  color: #8A8A9E;
+  font-size: 1.1rem;
+  min-width: 30px;
+}
+
+.name {
+  flex: 1;
+  text-align: left;
+  font-weight: 600;
+  color: #4A4A5E;
+}
+
+.score {
+  font-weight: 700;
+  color: #FF9AA2;
+  font-size: 1.2rem;
+}
+
+.end-buttons {
+  margin-top: 2rem;
+}
+
+/* 响应式设计 */
+@media (max-width: 1024px) {
+  .game-main {
+    flex-direction: column;
+  }
+
+  .players-panel {
+    width: 100%;
+    max-height: 100px;
+    display: flex;
+    overflow-x: auto;
+    gap: 0.8rem;
+    padding: 0.8rem;
+  }
+
+  .players-panel h3 {
+    display: none;
+  }
+
+  .player-card {
+    min-width: 130px;
+    margin-bottom: 0;
+    flex-shrink: 0;
+  }
+
+  .chat-panel {
+    width: 100%;
+    max-height: 200px;
+  }
+}
+
+@media (max-width: 768px) {
+  body {
+    padding: 5px;
+  }
+
+  #root {
+    max-width: 100%;
+  }
+
+  .lobby-screen h1 {
+    font-size: 2.2rem;
+  }
+
+  .lobby-screen > p {
+    font-size: 1.1rem;
+  }
+
+  .rules {
+    max-width: 100%;
+    padding: 1.5rem;
+  }
+
+  .game-screen {
+    border-radius: 20px;
+    min-height: calc(100vh - 10px);
+  }
+
+  .game-header {
+    flex-direction: column;
+    gap: 0.8rem;
+    text-align: center;
+    padding: 1rem;
+  }
+
+  .round-info {
+    font-size: 0.95rem;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .phase-badge {
+    font-size: 0.8rem;
+    padding: 0.3rem 0.7rem;
+  }
+
+  .timer {
+    font-size: 1.3rem;
+  }
+
+  .word-info {
+    font-size: 0.9rem;
+    width: 100%;
+    text-align: center;
+  }
+
+  .phase-text {
+    font-size: 0.75rem;
+  }
+
+  .current-word {
+    font-size: 1rem;
+  }
+
+  .masked-word {
+    font-size: 1rem;
+    letter-spacing: 0.2rem;
+  }
+
+  .word-hint {
+    font-size: 0.85rem;
+  }
+
+  .hint-btn {
+    padding: 0.3rem 0.7rem;
+    font-size: 0.85rem;
+  }
+
+  .game-main {
+    flex-direction: column;
+    gap: 0.8rem;
+    padding: 0.8rem;
+  }
+
+  .players-panel {
+    max-height: 80px;
+    padding: 0.6rem;
+  }
+
+  .player-card {
+    min-width: 110px;
+    padding: 0.6rem;
+  }
+
+  .player-name {
+    font-size: 0.85rem;
+  }
+
+  .player-score {
+    font-size: 0.95rem;
+  }
+
+  .canvas-area {
+    min-height: 260px;
+    padding: 0.8rem;
+  }
+
+  .canvas-container {
+    height: 200px;
+  }
+
+  .drawing-canvas {
+    min-height: 180px;
+  }
+
+  .finish-drawing-btn-container {
+    padding: 0.8rem 0.5rem;
+    margin-top: 0.3rem;
+  }
+
+  .finish-drawing-btn {
+    padding: 0.7rem 1.8rem;
+    font-size: 1rem;
+    width: 100%;
+    max-width: 180px;
+  }
+
+  .canvas-tools {
+    padding: 0.8rem;
+    gap: 0.6rem;
+  }
+
+  .color-palette {
+    gap: 0.4rem;
+  }
+
+  .color-btn {
+    width: 28px;
+    height: 28px;
+  }
+
+  .brush-size-slider {
+    width: 70px;
+  }
+
+  .tool-btn {
+    padding: 0.5rem 0.9rem;
+    font-size: 0.85rem;
+  }
+
+  .chat-panel {
+    max-height: 180px;
+  }
+
+  .chat-messages {
+    padding: 0.8rem;
+  }
+
+  .chat-message {
+    padding: 0.6rem 0.8rem;
+    font-size: 0.9rem;
+  }
+
+  .guess-input {
+    padding: 0.8rem;
+  }
+
+  .guess-input input {
+    padding: 0.7rem 1rem;
+    font-size: 0.95rem;
+  }
+
+  .guess-input button {
+    padding: 0.7rem 1.2rem;
+  }
+
+  .guessing-phase-display {
+    min-height: 200px;
+  }
+
+  .guessing-phase-content {
+    padding: 1.5rem;
+  }
+
+  .guessing-phase-content h2 {
+    font-size: 1.6rem;
+  }
+
+  .guessing-phase-content p {
+    font-size: 0.95rem;
+  }
+
+  .countdown {
+    font-size: 4.5rem;
+  }
+
+  .current-word-hint {
+    font-size: 1.2rem;
+  }
+
+  .ended-screen h2 {
+    font-size: 2rem;
+  }
+
+  .winner-announcement {
+    padding: 1.5rem 2rem;
+  }
+
+  .winner-announcement h3 {
+    font-size: 1.3rem;
+  }
+
+  .final-score {
+    font-size: 2rem;
+  }
+
+  .final-scores {
+    padding: 1rem 1.2rem;
+    max-width: 100%;
+  }
+
+  .final-player {
+    padding: 0.7rem 1rem;
+  }
+
+  .start-btn {
+    padding: 0.8rem 2rem;
+    font-size: 1.1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .lobby-screen h1 {
+    font-size: 1.8rem;
+  }
+
+  .game-header {
+    padding: 0.8rem;
+  }
+
+  .round-info {
+    font-size: 0.85rem;
+  }
+
+  .current-word {
+    font-size: 0.95rem;
+  }
+
+  .masked-word {
+    font-size: 0.9rem;
+  }
+
+  .canvas-area {
+    min-height: 220px;
+  }
+
+  .canvas-container {
+    height: 180px;
+  }
+
+  .guessing-phase-content h2 {
+    font-size: 1.4rem;
+  }
+
+  .guessing-phase-content p {
+    font-size: 0.9rem;
+  }
+
+  .countdown {
+    font-size: 3.8rem;
+  }
+
+  .current-word-hint {
+    font-size: 1rem;
+  }
+
+  .final-player {
+    padding: 0.6rem 0.8rem;
+    font-size: 0.85rem;
+  }
+
+  .rules {
+    padding: 1.2rem;
+  }
+}
+
+/* 防止触摸时的双击缩放 */
+* {
+  touch-action: manipulation;
+}
+
+/* 移动端画布工具栏优化 */
+@media (max-width: 768px) {
+  .canvas-tools {
+    justify-content: space-between;
+  }
+
+  .brush-controls {
+    order: 2;
+    width: 100%;
+  }
+
+  .tool-buttons {
+    order: 3;
+    width: 100%;
+    gap: 0.5rem;
+  }
+
+  .tool-btn {
+    flex: 1;
+  }
+}
